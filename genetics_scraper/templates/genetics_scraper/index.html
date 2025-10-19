@@ -1,0 +1,18 @@
+<h1>Clownfish Genetics Scraper</h1>
+
+<form action="{% url 'trigger_scrape' %}" method="post">
+    {% csrf_token %}
+    <label for="target_url">Enter URL to Scrape:</label>
+    <input type="text" name="target_url" id="target_url" placeholder="http://example-breeder.com" required>
+    <button type="submit">Start Scraping</button>
+</form>
+
+<h2>Scraped Progeny</h2>
+<ul>
+    {% for progeny in progeny_list %}
+        <li>
+            <strong>{{ progeny.name }}</strong><br>
+            Parents: {{ progeny.parent_1 }} x {{ progeny_parent_2 }}
+        </li>
+    {% endfor %}
+</ul>
